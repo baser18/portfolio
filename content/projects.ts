@@ -62,7 +62,7 @@ export const projects: Project[] = [
   },
   {
     slug: "wedding-rsvp",
-    name: "Indian Wedding RSVP",
+    name: "Wedding RSVP",
     summary:
       "A premium, configuration-driven RSVP website built for a real wedding.",
     description:
