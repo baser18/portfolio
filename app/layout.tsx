@@ -42,7 +42,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <SkipLink />
         <Nav />
-        <main id="main" className="flex-1 py-12 sm:py-16">
+        <main id="main" className="flex-1 py-16 sm:py-20">
           {children}
         </main>
         <Footer />

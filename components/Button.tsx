@@ -5,13 +5,13 @@ type Variant = "primary" | "secondary";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-accent text-accent-foreground hover:opacity-90",
+    "bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-900/30 hover:from-violet-500 hover:to-blue-500 hover:shadow-violet-800/40",
   secondary:
-    "border border-border text-foreground hover:bg-card",
+    "border border-border text-foreground hover:border-violet-500/50 hover:text-violet-300 transition-colors",
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-opacity";
+  "inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-200";
 
 /** Renders an internal Next link or an external anchor, styled as a button. */
 export default function Button({

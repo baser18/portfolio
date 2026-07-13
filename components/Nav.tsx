@@ -15,12 +15,20 @@ export default function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-border">
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-[var(--background)]/80 backdrop-blur-xl">
       <Container>
-        <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
-          <Link href="/" className="font-semibold tracking-tight">
+        <nav
+          aria-label="Primary"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4"
+        >
+          {/* Logo */}
+          <Link
+            href="/"
+            className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent font-bold tracking-tight text-lg"
+          >
             Basiru Andrew
           </Link>
+
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:ml-auto">
             {links.map(({ href, label }) => {
               const isActive =
@@ -32,8 +40,8 @@ export default function Nav() {
                     aria-current={isActive ? "page" : undefined}
                     className={
                       isActive
-                        ? "font-medium text-foreground underline underline-offset-4"
-                        : "text-muted hover:text-foreground"
+                        ? "font-medium text-foreground relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-gradient-to-r after:from-violet-400 after:to-cyan-400"
+                        : "text-muted hover:text-foreground transition-colors duration-150"
                     }
                   >
                     {label}
