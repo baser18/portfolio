@@ -36,7 +36,7 @@ export default function ReactiveBackground() {
       rafId = requestAnimationFrame(tick);
     };
 
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
     rafId = requestAnimationFrame(tick);
 
     return () => {
@@ -50,7 +50,13 @@ export default function ReactiveBackground() {
       ref={containerRef}
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      style={{ "--mx": "0", "--my": "0" } as React.CSSProperties}
+      style={
+        {
+          "--mx": "0",
+          "--my": "0",
+          contain: "strict",
+        } as React.CSSProperties
+      }
     >
       {/* Grid pattern layer */}
       <div
@@ -75,7 +81,6 @@ export default function ReactiveBackground() {
           filter: "blur(60px)",
           transform:
             "translate(calc(var(--mx) * -180px), calc(var(--my) * -140px))",
-          willChange: "transform",
         }}
       />
 
@@ -92,7 +97,6 @@ export default function ReactiveBackground() {
           filter: "blur(50px)",
           transform:
             "translate(calc(var(--mx) * -110px), calc(var(--my) * -90px))",
-          willChange: "transform",
         }}
       />
 
@@ -109,7 +113,6 @@ export default function ReactiveBackground() {
           filter: "blur(45px)",
           transform:
             "translate(calc(var(--mx) * -250px), calc(var(--my) * -200px))",
-          willChange: "transform",
         }}
       />
 
@@ -126,7 +129,6 @@ export default function ReactiveBackground() {
           filter: "blur(40px)",
           transform:
             "translate(calc(var(--mx) * -320px), calc(var(--my) * -280px))",
-          willChange: "transform",
         }}
       />
 
@@ -143,7 +145,6 @@ export default function ReactiveBackground() {
           filter: "blur(50px)",
           transform:
             "translate(calc(var(--mx) * 140px), calc(var(--my) * 120px))",
-          willChange: "transform",
         }}
       />
     </div>
