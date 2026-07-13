@@ -4,6 +4,7 @@ import "./globals.css";
 import SkipLink from "@/components/SkipLink";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ReactiveBackground from "@/components/ReactiveBackground";
 import { profile } from "@/content/profile";
 
 const geistSans = Geist({
@@ -40,12 +41,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <ReactiveBackground />
         <SkipLink />
         <Nav />
-        <main id="main" className="flex-1 py-16 sm:py-20">
+        <main id="main" className="relative z-10 flex-1 py-16 sm:py-20">
           {children}
         </main>
-        <Footer />
+        <Footer className="relative z-10" />
       </body>
     </html>
   );

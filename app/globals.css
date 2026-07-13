@@ -39,23 +39,14 @@
   --font-mono: var(--font-geist-mono);
 }
 
-body {
+html {
   background-color: var(--background);
-  /* Subtle violet grid pattern */
-  background-image:
-    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: light) {
-  body {
-    background-image:
-      linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
-  }
+body {
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
 /* Always-visible keyboard focus indicator. */
@@ -63,13 +54,6 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-/* Floating orb animation for hero decoration. */
-@keyframes orb-float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33%       { transform: translate(1.5%, 2%) scale(1.04); }
-  66%       { transform: translate(-1%, 1%) scale(0.97); }
 }
 
 /* Respect users who prefer reduced motion. */

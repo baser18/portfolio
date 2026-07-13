@@ -1,11 +1,11 @@
 import Container from "./Container";
 import { profile, socials } from "@/content/profile";
 
-export default function Footer() {
+export default function Footer({ className = "" }: { className?: string }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-border">
+    <footer className={`mt-auto border-t border-border ${className}`}>
       {/* Gradient line at the very top of the footer */}
       <div
         aria-hidden="true"
