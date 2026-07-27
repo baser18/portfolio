@@ -29,9 +29,9 @@ export default function ColophonPage() {
       <header className="space-y-3">
         <SectionHeading as="h1">How I built this</SectionHeading>
         <p className="max-w-2xl text-muted">
-          This page is deliberate: a portfolio should show how you think, not
-          just what you shipped. Here are the choices behind this site, the
-          trade-offs I weighed, and the problems I hit along the way.
+          A portfolio should show how you think, not only the finished result.
+          So here are the choices behind this site, the trade-offs I weighed, and
+          the problems I ran into along the way.
         </p>
       </header>
 
@@ -48,8 +48,8 @@ export default function ColophonPage() {
           <p>
             I chose TypeScript because even on a small project, types make
             refactors safer and document intent. The site&apos;s content lives in
-            typed data files rather than being hard-coded into components — a
-            small &quot;configuration-driven&quot; pattern that keeps content and
+            typed data files rather than being hard-coded into components. It&apos;s
+            a small &quot;configuration-driven&quot; pattern that keeps content and
             presentation separate.
           </p>
         </Entry>
@@ -64,7 +64,7 @@ export default function ColophonPage() {
           </p>
           <p>
             To stop accessibility slipping over time, <code>eslint-plugin-jsx-a11y</code>{" "}
-            runs in CI — so an inaccessible pattern fails the build rather than
+            runs in CI, so an inaccessible pattern fails the build rather than
             reaching production.
           </p>
         </Entry>
@@ -78,7 +78,7 @@ export default function ColophonPage() {
             for each pull request.
           </p>
           <p>
-            It&apos;s a small pipeline for a small site — but it&apos;s the same
+            It&apos;s a small pipeline for a small site, but it&apos;s the same
             shape as a real team&apos;s workflow, and it means I never merge
             something that doesn&apos;t build, type-check, or pass its tests.
           </p>
@@ -103,7 +103,7 @@ export default function ColophonPage() {
 
         <Entry heading="A real decision: private projects">
           <p>
-            My featured projects have private repositories — one of them, a
+            My featured projects have private repositories. One of them, a
             wedding RSVP site, is live and handles real guests&apos; personal
             details. Rather than make those public just to look impressive, I
             present them as case studies and keep the source private, available
@@ -118,7 +118,7 @@ export default function ColophonPage() {
 
         <Entry heading="How AI fitted in">
           <p>
-            I used AI while building this — to explain unfamiliar Next.js 16
+            I used AI while building this: to explain unfamiliar Next.js 16
             behaviour, to talk through structure, and as a second pair of eyes on
             accessibility. I verified its suggestions against the official docs
             and rejected anything I couldn&apos;t explain. There&apos;s more on

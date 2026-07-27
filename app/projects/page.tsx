@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import StatusBadge from "@/components/StatusBadge";
@@ -17,7 +18,7 @@ export default function ProjectsPage() {
           Projects
         </SectionHeading>
         <p className="max-w-2xl text-base leading-relaxed text-muted">
-          A few things I&apos;ve built, written up as short case studies — the
+          A few things I&apos;ve built, written up as short case studies: the
           problem, the decisions I made, and what I took away. Repositories are
           private and available on request.
         </p>
@@ -45,14 +46,27 @@ export default function ProjectsPage() {
               {project.description}
             </p>
 
-            {/* Screenshot placeholder */}
-            <div
-              className="flex aspect-[16/9] w-full items-center justify-center rounded-xl border border-dashed border-border bg-card text-sm text-muted"
-              role="img"
-              aria-label={project.imageAlt}
-            >
-              Screenshot coming soon
-            </div>
+            {project.image ? (
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 42rem"
+                  placeholder="blur"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              /* Screenshot placeholder until a real image is added */
+              <div
+                className="flex aspect-[16/9] w-full items-center justify-center rounded-xl border border-dashed border-border bg-card text-sm text-muted"
+                role="img"
+                aria-label={project.imageAlt}
+              >
+                Screenshot coming soon
+              </div>
+            )}
 
             {/* Tags */}
             <ul className="flex flex-wrap gap-2" aria-label="Technologies used">
@@ -126,7 +140,7 @@ export default function ProjectsPage() {
                 </ul>
               )}
               <p className="text-xs text-muted">
-                Source code: private repository — available on request.
+                Source code: private repository, available on request.
               </p>
             </div>
           </article>

@@ -1,5 +1,11 @@
 import type { Project } from "./types";
 
+// To add a screenshot: drop the file in content/images/, import it here, and
+// set it as the project's `image` (replacing null). Next.js optimises it and
+// generates a blur placeholder from the static import:
+//   import getfivesShot from "./images/getfives.png";
+//   ... image: getfivesShot,
+
 // TODO(basiru): the case-study copy below is an honest starting draft based on
 // what you told me. Edit it so every line is something you can confidently walk
 // an interviewer through — these are YOUR talking points.
@@ -14,7 +20,7 @@ export const projects: Project[] = [
     summary:
       "A cross-platform mobile app that connects basketball players with local pickup games.",
     description:
-      "GetFives helps players find and organise pickup basketball nearby — turning “I want a game” into an actual game. It's a work in progress and my most ambitious project: designing a real product, not just a page.",
+      "GetFives helps players find and organise pickup basketball nearby. It's a work in progress and the most ambitious thing I've built, because it means designing a whole product with a real data model rather than a single page.",
     status: "in-development",
     tags: ["TypeScript", "Mobile", "Cross-platform"],
     repoAccess: "private-on-request",
@@ -28,7 +34,7 @@ export const projects: Project[] = [
       decisions: [
         "Built cross-platform so one codebase serves both iOS and Android, keeping a solo project maintainable.",
         "Used TypeScript for safer refactors as the app's data model grew.",
-        "Started from the core user journey — find a game, join a game — before adding anything else.",
+        "Started from the core user journey (find a game, join a game) before adding anything else.",
       ],
       learned:
         "Scoping a real product is harder than building features. Deciding what to leave out of the first version was the most valuable skill I practised here.",
@@ -51,13 +57,13 @@ export const projects: Project[] = [
     imageAlt: "Big Bas Media website — screenshot coming soon.",
     caseStudy: {
       problem:
-        "The work needed a professional home online — something quick to load, easy to browse on a phone, and simple to keep updated.",
+        "The work needed a professional home online: something quick to load, easy to browse on a phone, and simple to keep updated.",
       decisions: [
         "Kept the front end lightweight so the site loads fast on mobile connections.",
         "Prioritised a clear, responsive layout over heavy visual effects.",
       ],
       learned:
-        "Shipping and maintaining a site that real people visit is different from a practice project — small changes have real consequences.",
+        "Shipping and maintaining a site that real people visit is different from a practice project. When someone actually relies on it, small changes have real consequences.",
     },
   },
   {
@@ -74,7 +80,7 @@ export const projects: Project[] = [
       {
         label: "View live site",
         href: "https://rajanreena2026.co.uk/",
-        note: "Live production site in real use — please don't submit the RSVP form.",
+        note: "Live production site in real use, so please don't submit the RSVP form.",
       },
     ],
     featured: true,
@@ -84,12 +90,12 @@ export const projects: Project[] = [
       problem:
         "The couple needed an elegant way to collect RSVPs across multiple events, that felt premium and worked flawlessly for guests of all ages and devices.",
       decisions: [
-        "Chose a configuration-driven design so all content lives in data — the same codebase could power a different wedding by changing config alone.",
+        "Chose a configuration-driven design so all content lives in data, which means the same codebase could power a different wedding just by changing the config.",
         "Treated it as a real production system: because it handles guests' personal details, I keep the repository private and handle submissions with care.",
         "Focused on a simple, accessible form flow so guests could RSVP without confusion.",
       ],
       learned:
-        "Building for real users raises the bar. Protecting guests' data and getting the details right mattered more than adding features — and that's why this project is a case study rather than a public repo.",
+        "Building for real users changes how you work. Protecting guests' data and getting the details right mattered more than adding features, and that's also why I've kept this as a case study rather than a public repo.",
     },
   },
 ];
