@@ -1,5 +1,7 @@
 # Basiru Andrew — Developer Portfolio
 
+**Live:** <https://portfolio-kappa-tan-dgmd44x6uv.vercel.app>
+
 A personal portfolio site, built to be fast, accessible, and honest about how it
 was made. It doubles as a working demonstration of team-ready engineering: typed
 content, accessibility linting, end-to-end tests, and CI/CD.
@@ -62,9 +64,11 @@ needed. Items marked `TODO(basiru)` are placeholders to personalise.
 
 ## Deployment
 
-Hosted on Vercel. Pushing to `main` deploys to production; every pull request
-gets its own preview URL. CI (lint, type-check, build, e2e) runs on every push
-and pull request.
+Hosted on Vercel at
+<https://portfolio-kappa-tan-dgmd44x6uv.vercel.app>, connected to this
+repository via the Vercel GitHub app. Pushing to `main` deploys to production;
+every pull request gets its own preview URL. CI (lint, type-check, build, e2e)
+runs on every push and pull request.
 
 ## Development workflow
 
