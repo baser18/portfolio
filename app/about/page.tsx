@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import SkillList from "@/components/SkillList";
 import Button from "@/components/Button";
 import { profile, skillGroups, aiPractices } from "@/content/profile";
+import photo from "@/content/images/basHeadshoot.jpg"
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${profile.name} — background, skills, and how I use AI in my work.`,
+  description: `About ${profile.name}: background, skills, and how I use AI in my work.`,
 };
 
 export default function AboutPage() {
@@ -19,14 +21,27 @@ export default function AboutPage() {
           About me
         </SectionHeading>
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
-          {/* Photo placeholder */}
-          <div
-            className="flex h-28 w-28 flex-none items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10 text-xs text-violet-300"
-            role="img"
-            aria-label={`Placeholder for a photo of ${profile.name}`}
-          >
-            Photo soon
-          </div>
+          {photo ? (
+            <div className="relative h-60 w-60 flex-none overflow-hidden rounded-2xl border border-violet-500/30">
+              <Image
+                src={photo}
+                alt={`Photo of ${profile.name}`}
+                fill
+                sizes="15rem"
+                placeholder="blur"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            /* Photo placeholder until a headshot is added */
+            <div
+              className="flex h-28 w-28 flex-none items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10 text-xs text-violet-300"
+              role="img"
+              aria-label={`Placeholder for a photo of ${profile.name}`}
+            >
+              Photo soon
+            </div>
+          )}
           <div className="max-w-2xl space-y-4 text-base leading-relaxed text-muted">
             {profile.intro.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
@@ -68,9 +83,9 @@ export default function AboutPage() {
           />
         </div>
         <p className="max-w-2xl text-base leading-relaxed text-muted">
-          I treat AI as a tool for understanding, not a shortcut around it. Here
-          is what that actually looks like day to day — the emphasis is on
-          judgement and owning my decisions.
+          I treat AI as a tool for understanding, not a shortcut around it.
+          Here&apos;s what that actually looks like day to day, with the emphasis
+          on judgement and owning my decisions.
         </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {aiPractices.map((practice) => (

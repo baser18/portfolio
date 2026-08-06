@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import type { AiPractice, SkillGroup, SocialLink } from "./types";
 
 // TODO(basiru): tweak the copy, tagline, and skill levels below so they read
@@ -9,17 +10,23 @@ export const profile = {
   role: "Junior Software Developer",
   location: "United Kingdom",
   tagline:
-    "Junior developer building fast, accessible web apps — and learning out loud.",
+    "Junior developer building fast, accessible web apps.",
   // Shown in the hero and about page. Keep it true to how you actually work.
   intro: [
-    "I'm a UK-based junior developer focused on building web applications that are fast, accessible, and genuinely useful. I care about the details a user never notices — semantic markup, keyboard support, sensible loading — because they add up to software that feels right.",
-    "I'm comfortable in TypeScript and enjoy picking up new tools by building real things. I'm looking for a junior or mid role on a team I can learn from and contribute to from day one.",
+    "I'm a UK-based junior developer focused on building web applications that are fast and accessible. A lot of my attention goes into the things users never really notice, like semantic markup, keyboard support, and sensible loading states, because that's what makes an app pleasant to actually use.",
+    "I'm comfortable in TypeScript and like picking up new tools by building real things with them. I'm looking for a junior or mid role on a team I can learn from and contribute to.",
   ],
   // Public, safe contact. Update the email when you're ready to publish one.
   email: "", // TODO(basiru): add a contact email you're happy to make public.
   cvAvailable: false, // flip to true once you add public/basiru-andrew-cv.pdf
-  photoAvailable: false, // flip to true once you add a headshot to /public
 } as const;
+
+// Headshot for the about page. Drop a file in content/images/ and wire it up:
+//   import headshot from "./images/headshot.jpg";
+//   export const photo: StaticImageData | null = headshot;
+// Next.js optimises the import and generates a blur placeholder automatically.
+// Leave it null and an accessible placeholder is shown instead.
+export const photo: StaticImageData | null = null;
 
 export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/baser18" },
@@ -63,7 +70,7 @@ export const skillGroups: SkillGroup[] = [
 export const aiPractices: AiPractice[] = [
   {
     title: "Understanding, not copying",
-    body: "I use AI to explain unfamiliar concepts — like the boundary between Server and Client Components in Next.js — then verify against the official docs before I decide how to apply it.",
+    body: "I use AI to explain unfamiliar concepts, like the boundary between Server and Client Components in Next.js, then check it against the official docs before deciding how to apply it.",
   },
   {
     title: "Debugging by reasoning",
@@ -71,7 +78,7 @@ export const aiPractices: AiPractice[] = [
   },
   {
     title: "Architecture as a rubber duck",
-    body: "I talk trade-offs through with AI — for example weighing React Context against a state library — but I own the decision and can explain why I chose what I chose.",
+    body: "I talk trade-offs through with AI, like weighing React Context against a state library, but the decision is mine and I can explain why I made it.",
   },
   {
     title: "Learning faster",
@@ -83,6 +90,6 @@ export const aiPractices: AiPractice[] = [
   },
   {
     title: "The guardrail",
-    body: "I don't merge code I can't explain. AI accelerates my understanding — it doesn't replace it. I verify against docs, test it, and drop anything I don't fully grasp.",
+    body: "I don't merge code I can't explain. AI speeds up my understanding, it doesn't replace it. I check things against the docs, test them, and drop anything I don't fully grasp.",
   },
 ];

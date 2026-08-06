@@ -1,6 +1,8 @@
 // Shared content types. The site is "configuration-driven": pages read from
 // typed data in this folder rather than hard-coding copy into components.
 
+import type { StaticImageData } from "next/image";
+
 export type SkillLevel = "confident" | "working" | "learning";
 
 export interface Skill {
@@ -47,8 +49,12 @@ export interface Project {
   links: ProjectLink[];
   featured: boolean;
   caseStudy?: CaseStudy;
-  /** Path under /public for a screenshot; null renders an accessible placeholder. */
-  image: string | null;
+  /**
+   * A statically imported screenshot (import it in projects.ts so Next.js can
+   * optimise it and generate a blur placeholder); null renders an accessible
+   * placeholder instead.
+   */
+  image: StaticImageData | null;
   imageAlt: string;
 }
 
